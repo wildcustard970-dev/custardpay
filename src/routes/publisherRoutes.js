@@ -1,0 +1,21 @@
+const express = require('express');
+const requireAuth = require('../middleware/auth');
+const validate = require('../middleware/validate');
+const { chatLimiter } = require('../middleware/rateLimits');
+const schemas = require('../validation/schemas');
+const controller = require('../controllers/publisherController');
+
+const router = express.Router();
+router.get('/api/support', requireAuth, controller.supportMessages);
+router.post('/api/support', requireAuth, validate(schemas.support), controller.createSupportMessage);
+router.post('/api/chat', requireAuth, chatLimiter, validate(schemas.chat), controller.chat);
+router.get('/api/chat/status', requireAuth, controller.chatStatus);
+router.get('/api/placements', requireAuth, controller.placements);
+router.post('/api/placements', requireAuth, validate(schemas.placement), controller.createPlacement);
+router.post('/api/impressions/sign', requireAuth, validate(schemas.impressionSign), controller.signPlacement);
+router.post('/api/impressions/batch', requireAuth, validate(schemas.impressionBatch), controller.recordImpressionBatch);
+router.post('/api/impressions', requireAuth, validate(schemas.impression), controller.recordImpression);
+router.get('/api/earnings', requireAuth, controller.earnings);
+router.post('/api/payouts', requireAuth, controller.createPayout);
+router.get('/api/payouts', requireAuth, controller.payouts);
+module.exports = router;
