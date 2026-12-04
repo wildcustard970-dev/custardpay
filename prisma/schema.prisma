@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./custardpay-prisma.db"
+}
+
+model User {
+  id                    Int              @id @default(autoincrement())
+  email                 String           @unique
+  passwordHash          String           @map("password_hash")
+  status                String           @default("active")
+  createdAt             String           @map("created_at")
+  fullName              String           @default("") @map("full_name")
+  phone                 String           @default("")
+  region                String           @default("")
+  website               String           @default("")
+  bio                   String           @default("")
+  avatarDataUrl         String           @default("") @map("avatar_data_url")
+  licenseAcceptedAt     String?          @map("license_accepted_at")
+  licenseVersion        String?          @map("license_version")
+  privacyAcknowledgedAt String?          @map("privacy_acknowledged_at")
+  privacyVersion        String?          @map("privacy_version")
+  placements            Placement[]
+  impressions           Impression[]
+  payoutRequests        PayoutRequest[]
+  supportMessages       SupportMessage[]
+
+  @@map("users")
+}
+
+model Placement {
+  id          String       @id
+  userId      Int          @map("user_id")
+  name        String
+  format      String
+  adUnitId    String?      @map("ad_unit_id")
+  status      String       @default("pending")
+  createdAt   String       @map("created_at")
+  user        User         @relation(fields: [userId], references: [id])
+  impressions Impression[]
+
+  @@map("placements")
+}
+
+model Impression {
+  id          String    @id
+  userId      Int       @map("user_id")
+  placementId String    @map("placement_id")
+  deviceId    String    @map("device_id")
+  source      String
+  verified    Boolean   @default(false)
+  amountCents Int       @default(0) @map("amount_cents")
+  receivedAt  String    @map("received_at")
+  user        User      @relation(fields: [userId], references: [id])
+  placement   Placement @relation(fields: [placementId], references: [id])
+
+  @@map("impressions")
+}
+
+model PayoutRequest {
+  id           String  @id
+  userId       Int     @map("user_id")
+  amountCents  Int     @map("amount_cents")
+  status       String  @default("pending")
+  payoutMethod String  @default("manual") @map("payout_method")
+  createdAt    String  @map("created_at")
+  reviewedAt   String? @map("reviewed_at")
+  user         User    @relation(fields: [userId], references: [id])
+
+  @@map("payout_requests")
+}
+
+model SupportMessage {
+  id        String @id
+  userId    Int    @map("user_id")
+  subject   String
+  message   String
+  status    String @default("open")
+  createdAt String @map("created_at")
+  user      User   @relation(fields: [userId], references: [id])
+
+  @@map("support_messages")
+}
+
+model SiteAnnouncement {
+  id        String @id
+  title     String
+  message   String
+  status    String @default("draft")
+  createdAt String @map("created_at")
+  updatedAt String @map("updated_at")
+
+  @@map("site_announcements")
+}
