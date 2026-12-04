@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#07172f">
+    <title>Custardpay — Publisher management</title>
+    <link rel="stylesheet" href="./admin.css">
+    <script src="./management.js" defer></script>
+  </head>
+  <body>
+    <div class="operator-scene" aria-hidden="true">
+      <div class="operator-cube operator-cube-one">
+        <span class="operator-face operator-face-front"></span>
+        <span class="operator-face operator-face-side"></span>
+        <span class="operator-face operator-face-top"></span>
+      </div>
+      <div class="operator-cube operator-cube-two">
+        <span class="operator-face operator-face-front"></span>
+        <span class="operator-face operator-face-side"></span>
+        <span class="operator-face operator-face-top"></span>
+      </div>
+      <div class="operator-cube operator-cube-three">
+        <span class="operator-face operator-face-front"></span>
+        <span class="operator-face operator-face-side"></span>
+        <span class="operator-face operator-face-top"></span>
+      </div>
+      <span class="operator-light-beam operator-beam-one"></span>
+      <span class="operator-light-beam operator-beam-two"></span>
+      <span class="operator-light operator-light-one"></span>
+      <span class="operator-light operator-light-two"></span>
+      <span class="operator-light operator-light-three"></span>
+    </div>
+    <header class="admin-header">
+      <a class="admin-brand" href="/admin/manage" aria-label="Custardpay management home">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 28V15m0 7-7-6m7 2 7-7m-7 3-5-5m5 17 5-4m-9 6h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+          <circle cx="10" cy="12" r="5" fill="currentColor"/>
+          <circle cx="17" cy="9" r="6" fill="currentColor"/>
+          <circle cx="23" cy="13" r="5" fill="currentColor"/>
+          <circle cx="11" cy="12" r="1.3" fill="#fff0c3"/>
+          <circle cx="18" cy="8" r="1.3" fill="#fff0c3"/>
+          <circle cx="23" cy="13" r="1.3" fill="#fff0c3"/>
+        </svg>
+        <span>Custardpay <small>PUBLISHER MANAGEMENT</small></span>
+      </a>
+      <nav class="management-header-links" aria-label="Related websites">
+        <a class="button button-quiet" href="/admin">Operations</a>
+        <a class="button button-quiet" href="/">Publisher website</a>
+        <button class="button button-quiet" id="management-logout" type="button">Sign out</button>
+      </nav>
+    </header>
+
+    <main class="admin-main">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">PRIVATE ADMINISTRATION</p>
+          <h1>Publisher &amp; site management</h1>
+          <p>Manage publisher access and announcements shown in their dashboard.</p>
+        </div>
+        <button class="button button-quiet" id="management-refresh" type="button">Refresh</button>
+      </div>
+
+      <nav class="admin-tabs" aria-label="Management sections">
+        <button class="admin-tab active" type="button" data-manage-tab="users" aria-selected="true">Publisher accounts</button>
+        <button class="admin-tab" type="button" data-manage-tab="announcements" aria-selected="false">Site announcements</button>
+      </nav>
+
+      <section class="management-panel" data-manage-panel="users">
+        <div class="section-heading">
+          <div><h2>Publisher accounts</h2><p>Search accounts, inspect profile details, and suspend or restore access.</p></div>
+        </div>
+        <form class="management-search" id="user-search-form">
+          <label class="sr-only" for="user-search">Search by email or name</label>
+          <input id="user-search" name="search" type="search" maxlength="100" placeholder="Search by email or name">
+          <button class="button button-primary" type="submit">Search</button>
+          <button class="button button-quiet" id="clear-user-search" type="button">Clear</button>
+        </form>
+        <p class="management-meta" id="users-meta" aria-live="polite"></p>
+        <div class="record-list" id="users-list"></div>
+      </section>
+
+      <section class="management-panel" data-manage-panel="announcements" hidden>
+        <div class="section-heading">
+          <div><h2>Publisher website announcements</h2><p>Published announcements appear on the publisher dashboard. Drafts are visible only here.</p></div>
+        </div>
+        <form class="record-card announcement-editor" id="announcement-form">
+          <div class="section-heading">
+            <div><h3 id="announcement-form-title">Create an announcement</h3><p>Plain text only; content is safely displayed as text on the publisher site.</p></div>
+          </div>
+          <label for="announcement-title">Title</label>
+          <input id="announcement-title" name="title" maxlength="100" required>
+          <label for="announcement-message">Message</label>
+          <textarea id="announcement-message" name="message" maxlength="1500" rows="4" required></textarea>
+          <div class="record-actions">
+            <button class="button button-primary" id="announcement-save" type="submit">Save draft</button>
+            <button class="button button-quiet" id="announcement-cancel" type="button" hidden>Cancel edit</button>
+          </div>
+        </form>
+        <div class="record-list" id="announcements-list"></div>
+      </section>
+      <div class="admin-toast" id="management-toast" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>

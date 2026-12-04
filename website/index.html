@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en" class="auth-required">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07172f">
+    <meta name="description" content="Custardpay publisher earnings and ad placement dashboard.">
+    <title>Custardpay — Publisher studio</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Custardpay home">
+          <span class="brand-mark">
+            <svg class="custard-tree-icon" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 28V15m0 7-7-6m7 2 7-7m-7 3-5-5m5 17 5-4m-9 6h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+              <circle cx="10" cy="12" r="5" fill="currentColor"/>
+              <circle cx="17" cy="9" r="6" fill="currentColor"/>
+              <circle cx="23" cy="13" r="5" fill="currentColor"/>
+              <circle cx="11" cy="12" r="1.3" fill="#fff0c3"/>
+              <circle cx="18" cy="8" r="1.3" fill="#fff0c3"/>
+              <circle cx="23" cy="13" r="1.3" fill="#fff0c3"/>
+            </svg>
+          </span>
+          <span class="brand-name">Custard<span>pay</span></span>
+        </a>
+
+        <p class="nav-caption">WORKSPACE</p>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-page="overview">
+            <span class="nav-icon" aria-hidden="true">◫</span> Overview
+          </button>
+          <button class="nav-link" data-page="placements">
+            <span class="nav-icon" aria-hidden="true">▦</span> Ad units
+          </button>
+          <button class="nav-link" data-page="payouts">
+            <span class="nav-icon" aria-hidden="true">↗</span> Payouts
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-help">
+            <span class="help-icon">?</span>
+            <div>
+              <strong>Need a hand?</strong>
+              <span>Visit the help center</span>
+            </div>
+          </div>
+          <button class="profile-button" data-page="profile">
+            <span class="avatar" id="avatar-initials">C</span>
+            <span class="profile-copy">
+              <strong id="profile-name">Your account</strong>
+              <span id="profile-email">Sign in to get started</span>
+              <small class="presence-state is-offline" id="sidebar-presence"><i></i><span>Offline</span></small>
+            </span>
+            <span class="profile-menu" aria-hidden="true">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Publisher studio</span><span class="crumb-divider">/</span><strong id="current-section">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="secure-label"><span class="secure-dot"></span> Secure dashboard</span>
+            <button class="top-avatar" data-page="profile" aria-label="Open your account profile">C</button>
+            <div class="account-menu-wrap">
+              <button class="account-menu-button" id="account-menu-button" type="button" aria-label="Account menu" aria-expanded="false" aria-controls="account-menu">
+                <span></span><span></span><span></span>
+              </button>
+              <div class="account-menu" id="account-menu" role="menu" hidden>
+                <div class="account-menu-header">
+                  <span class="account-menu-avatar" id="account-menu-avatar">C</span>
+                  <span>
+                    <strong id="account-menu-name">Your account</strong>
+                    <small id="account-menu-email">Sign in to get started</small>
+                    <small class="presence-state is-offline" id="menu-presence"><i></i><span>Offline</span></small>
+                  </span>
+                </div>
+                <button type="button" role="menuitem" data-page="profile">
+                  <span class="account-menu-icon">♙</span>
+                  <span><strong>Manage your account</strong><small>Profile and workspace access</small></span>
+                </button>
+                <button type="button" role="menuitem" data-page="security">
+                  <span class="account-menu-icon">◇</span>
+                  <span><strong>Security</strong><small>Password and account protection</small></span>
+                </button>
+                <button type="button" role="menuitem" data-page="help">
+                  <span class="account-menu-icon">?</span>
+                  <span><strong>Help center</strong><small>Get help with Custardpay</small></span>
+                </button>
+                <button type="button" role="menuitem" id="account-sign-out-button" class="account-menu-signout">
+                  <span class="account-menu-icon">↗</span>
+                  <span><strong>Sign out</strong></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="page-section active" id="page-overview" aria-labelledby="overview-title">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow" id="today-label">PUBLISHER STUDIO</p>
+              <h1 id="overview-title">Your earnings, at a glance.</h1>
+              <p class="page-subtitle">A clear view of your verified performance and payout status.</p>
+            </div>
+            <button class="button button-outline" data-page="placements"><span aria-hidden="true">＋</span> Add ad unit</button>
+          </div>
+
+          <div class="welcome-banner">
+            <div class="welcome-copy">
+              <span class="welcome-kicker"><span class="sparkle">✦</span> YOUR PUBLISHER SPACE</span>
+              <h2>Good things grow<br>with <em>great content.</em></h2>
+              <p>Keep an eye on your verified activity and manage your ad placements in one place.</p>
+              <button class="button button-light" data-page="placements">Explore ad units <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+              <div class="art-orbit orbit-one"></div>
+              <div class="art-orbit orbit-two"></div>
+              <div class="checker-cube checker-cube-one" aria-hidden="true">
+                <span class="checker-face checker-front"></span>
+                <span class="checker-face checker-side"></span>
+                <span class="checker-face checker-top"></span>
+              </div>
+              <div class="checker-cube checker-cube-two" aria-hidden="true">
+                <span class="checker-face checker-front"></span>
+                <span class="checker-face checker-side"></span>
+                <span class="checker-face checker-top"></span>
+              </div>
+              <div class="art-sun"></div>
+              <div class="art-card art-card-back"></div>
+              <div class="art-card art-card-front">
+                <span class="art-card-label">THIS MONTH</span>
+                <span class="art-card-value" id="hero-earnings">$0.00</span>
+                <span class="art-card-note"><i></i> verified earnings</span>
+                <div class="art-sparkline"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+              </div>
+              <span class="art-star star-one">✳</span>
+              <span class="art-star star-two">✦</span>
+              <span class="art-coin coin-one">P</span>
+              <span class="art-coin coin-two">↗</span>
+            </div>
+          </div>
+
+          <section class="site-announcements panel" id="public-announcements" aria-labelledby="public-announcements-title" hidden>
+            <div class="site-announcements-heading">
+              <span class="announcement-kicker">PUBLISHER UPDATES</span>
+              <h2 id="public-announcements-title">News from Custardpay</h2>
+            </div>
+            <div class="site-announcement-list" id="public-announcement-list"></div>
+          </section>
+
+          <div class="section-title-row">
+            <div>
+              <h2>Performance overview</h2>
+              <p>Your verified account activity</p>
+            </div>
+            <span class="period-pill"><span class="secure-dot"></span> All time</span>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-icon mint-icon">◉</span><span class="metric-label">Available balance</span></div>
+              <strong class="metric-value" id="metric-balance">$0.00</strong>
+              <span class="metric-footnote">Ready when you reach $25.00</span>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-icon lavender-icon">▥</span><span class="metric-label">Verified impressions</span></div>
+              <strong class="metric-value" id="metric-impressions">—</strong>
+              <span class="metric-footnote">Confirmed by your ad network</span>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-icon peach-icon">⌁</span><span class="metric-label">Gross earnings</span></div>
+              <strong class="metric-value" id="metric-gross">$0.00</strong>
+              <span class="metric-footnote">Based on verified activity</span>
+            </article>
+          </div>
+
+          <div class="overview-bottom">
+            <article class="panel getting-started">
+              <div class="panel-heading">
+                <div><h2>Getting started</h2><p>Your next steps as a publisher</p></div>
+                <span class="step-count">01 <span>/ 03</span></span>
+              </div>
+              <div class="step-list">
+                <div class="step-item complete">
+                  <span class="step-check">✓</span>
+                  <span><strong>Create your account</strong><small>Keep your publisher workspace secure</small></span>
+                  <span class="step-status">Ready</span>
+                </div>
+                <div class="step-item">
+                  <span class="step-number">2</span>
+                  <span><strong>Add an ad unit</strong><small>Connect a placement from your app</small></span>
+                  <button class="text-button" data-page="placements">Set up <span aria-hidden="true">→</span></button>
+                </div>
+                <div class="step-item">
+                  <span class="step-number">3</span>
+                  <span><strong>Review payout details</strong><small>Requests are reviewed by our team</small></span>
+                  <button class="text-button" data-page="payouts">View <span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+            </article>
+            <article class="panel balance-panel">
+              <div class="balance-panel-icon">↗</div>
+              <span class="panel-overline">PAYOUT THRESHOLD</span>
+              <strong class="threshold-value">$25.00</strong>
+              <p>Once your available balance reaches the minimum, you can request a manual payout review.</p>
+              <button class="button button-dark full-button" data-page="payouts">View payouts <span aria-hidden="true">→</span></button>
+            </article>
+          </div>
+          <p class="footnote">Earnings and impressions appear after they are verified by the connected ad network. Payouts are subject to manual review.</p>
+        </section>
+
+        <section class="page-section" id="page-placements" aria-labelledby="placements-title">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">MONETIZATION</p>
+              <h1 id="placements-title">Your ad units</h1>
+              <p class="page-subtitle">Organize the placements where your ads can appear.</p>
+            </div>
+            <button class="button button-dark" id="new-placement-button"><span aria-hidden="true">＋</span> New ad unit</button>
+          </div>
+          <div class="notice notice-info">
+            <span class="notice-mark">i</span>
+            <p>New placements are reviewed before they can report earnings. Connect your approved Google AdMob ad unit ID when creating a placement.</p>
+          </div>
+          <div class="panel table-panel">
+            <div class="panel-heading">
+              <div><h2>All ad units</h2><p>Your connected placements and review status</p></div>
+              <span class="count-pill" id="placement-count">0 units</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>PLACEMENT</th><th>FORMAT</th><th>AD UNIT ID</th><th>STATUS</th></tr></thead>
+                <tbody id="placement-rows"><tr><td class="empty-cell" colspan="4">Sign in to view your ad units.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="page-section" id="page-payouts" aria-labelledby="payouts-title">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">YOUR MONEY</p>
+              <h1 id="payouts-title">Payouts</h1>
+              <p class="page-subtitle">Track your balance and payout review requests.</p>
+            </div>
+          </div>
+          <div class="payout-hero">
+            <div><span class="panel-overline">AVAILABLE BALANCE</span><strong id="payout-balance">$0.00</strong><p>Minimum request: $25.00</p></div>
+            <button class="button button-light" id="request-payout-button">Request review <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="panel table-panel payout-history">
+            <div class="panel-heading"><div><h2>Request history</h2><p>Updates to your payout requests</p></div></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>REQUEST</th><th>DATE</th><th>METHOD</th><th>AMOUNT</th><th>STATUS</th></tr></thead>
+                <tbody id="payout-rows"><tr><td class="empty-cell" colspan="5">Sign in to view payout history.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <p class="footnote">Payout requests are submitted for manual review. This dashboard does not transfer funds or store banking details.</p>
+        </section>
+
+        <section class="page-section" id="page-account" aria-labelledby="account-title">
+          <div class="auth-backdrop" aria-hidden="true">
+            <div class="auth-checker-cube auth-cube-one">
+              <span class="checker-face checker-front"></span>
+              <span class="checker-face checker-side"></span>
+              <span class="checker-face checker-top"></span>
+            </div>
+            <div class="auth-checker-cube auth-cube-two">
+              <span class="checker-face checker-front"></span>
+              <span class="checker-face checker-side"></span>
+              <span class="checker-face checker-top"></span>
+            </div>
+            <span class="auth-light-orb"></span>
+          </div>
+          <div class="auth-page-header">
+            <a class="brand" href="/" aria-label="Custardpay home">
+              <span class="brand-mark">
+                <svg class="custard-tree-icon" viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M16 28V15m0 7-7-6m7 2 7-7m-7 3-5-5m5 17 5-4m-9 6h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+                  <circle cx="10" cy="12" r="5" fill="currentColor"/>
+                  <circle cx="17" cy="9" r="6" fill="currentColor"/>
+                  <circle cx="23" cy="13" r="5" fill="currentColor"/>
+                  <circle cx="11" cy="12" r="1.3" fill="#fff0c3"/>
+                  <circle cx="18" cy="8" r="1.3" fill="#fff0c3"/>
+                  <circle cx="23" cy="13" r="1.3" fill="#fff0c3"/>
+                </svg>
+              </span>
+              <span class="brand-name">Custard<span>pay</span></span>
+            </a>
+            <div class="auth-header-status">
+              <span class="auth-security-label"><span class="secure-dot"></span> Secure publisher access</span>
+              <span class="presence-state is-offline" id="auth-presence"><i></i><span>Offline</span></span>
+            </div>
+          </div>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">YOUR PROFILE</p>
+              <h1 id="account-title">Account</h1>
+              <p class="page-subtitle">Manage your Custardpay workspace access.</p>
+            </div>
+          </div>
+          <div class="account-layout">
+            <article class="panel account-panel">
+              <div class="account-intro">
+                <span class="account-art" aria-hidden="true">
+                  <svg class="custard-tree-icon" viewBox="0 0 32 32">
+                    <path d="M16 28V15m0 7-7-6m7 2 7-7m-7 3-5-5m5 17 5-4m-9 6h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+                    <circle cx="10" cy="12" r="5" fill="currentColor"/>
+                    <circle cx="17" cy="9" r="6" fill="currentColor"/>
+                    <circle cx="23" cy="13" r="5" fill="currentColor"/>
+                    <circle cx="11" cy="12" r="1.3" fill="#fff0c3"/>
+                    <circle cx="18" cy="8" r="1.3" fill="#fff0c3"/>
+                    <circle cx="23" cy="13" r="1.3" fill="#fff0c3"/>
+                  </svg>
+                </span>
+                <div><h2 id="account-form-title">Welcome back</h2><p id="account-form-description">Sign in to continue to your publisher workspace.</p></div>
+              </div>
+              <div class="auth-switch" role="tablist" aria-label="Account access">
+                <button class="auth-tab active" id="login-mode" type="button" role="tab" aria-selected="true">Sign in</button>
+                <button class="auth-tab" id="register-mode" type="button" role="tab" aria-selected="false">Create account</button>
+              </div>
+              <form id="account-form">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                <label for="password">Password</label>
+                <div class="password-field">
+                  <input id="password" name="password" type="password" autocomplete="current-password" minlength="10" placeholder="At least 10 characters" required>
+                  <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password">Show</button>
+                </div>
+                <p class="password-hint" id="password-hint">Use at least 10 characters.</p>
+                <div class="confirm-field" id="confirm-field" hidden>
+                  <label for="confirm-password">Confirm password</label>
+                  <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="10" placeholder="Enter your password again">
+                </div>
+                <button class="button button-dark auth-submit" type="submit" id="auth-submit">Sign in</button>
+                <div class="policy-acceptance" id="auth-terms" hidden>
+                  <label class="policy-checkbox-label" for="license-accepted">
+                    <input id="license-accepted" name="licenseAccepted" type="checkbox">
+                    <span>I agree to the <a href="/license" target="_blank" rel="noopener">End User Licence Agreement</a>.</span>
+                  </label>
+                  <label class="policy-checkbox-label" for="privacy-acknowledged">
+                    <input id="privacy-acknowledged" name="privacyAcknowledged" type="checkbox">
+                    <span>I have read the <a href="/privacy" target="_blank" rel="noopener">Privacy Notice</a>.</span>
+                  </label>
+                </div>
+              </form>
+              <div class="signed-in-panel" id="signed-in-panel" hidden>
+                <span class="signed-in-check">✓</span>
+                <div><strong>You’re signed in</strong><p id="signed-in-email"></p></div>
+                <button class="button button-outline" id="sign-out-button">Sign out</button>
+              </div>
+            </article>
+            <aside class="account-aside">
+              <span class="security-icon">✳</span>
+              <h3>Your account, protected.</h3>
+              <p>Authentication is handled by the Custardpay backend. Keep your password private and use a unique password for this account.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page-section" id="page-profile" aria-labelledby="profile-title">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">YOUR PROFILE</p>
+              <h1 id="profile-title">Manage your account</h1>
+              <p class="page-subtitle">Keep your personal details and profile photo up to date.</p>
+            </div>
+          </div>
+          <div class="settings-layout">
+            <article class="panel settings-panel">
+              <div class="settings-heading">
+                <div class="profile-photo-wrap">
+                  <img id="profile-avatar-image" alt="Profile photo preview" hidden>
+                  <span id="profile-avatar-fallback">P</span>
+                </div>
+                <div>
+                  <h2>Personal details</h2>
+                  <p>Your profile is only used to personalize your workspace.</p>
+                </div>
+              </div>
+              <form id="profile-form">
+                <label for="profile-photo">Profile photo</label>
+                <input id="profile-photo" name="photo" type="file" accept="image/png,image/jpeg,image/webp">
+                <p class="field-hint">PNG, JPG, or WebP. Maximum file size: 512 KB.</p>
+                <button class="text-button profile-remove-photo" id="remove-profile-photo" type="button" hidden>Remove current photo</button>
+                <div class="settings-form-grid">
+                  <div>
+                    <label for="profile-full-name">Full name</label>
+                    <input id="profile-full-name" name="fullName" maxlength="100" autocomplete="name" placeholder="Your name">
+                  </div>
+                  <div>
+                    <label for="profile-phone">Phone number</label>
+                    <input id="profile-phone" name="phone" maxlength="40" autocomplete="tel" placeholder="Optional">
+                  </div>
+                  <div>
+                    <label for="profile-region">Country or region</label>
+                    <input id="profile-region" name="region" maxlength="80" autocomplete="country-name" placeholder="Optional">
+                  </div>
+                  <div>
+                    <label for="profile-website">Website</label>
+                    <input id="profile-website" name="website" type="url" maxlength="200" placeholder="https://example.com">
+                  </div>
+                </div>
+                <label for="profile-bio">Short bio</label>
+                <textarea id="profile-bio" name="bio" maxlength="500" rows="4" placeholder="Tell us a little about yourself"></textarea>
+                <div class="settings-actions">
+                  <button class="button button-dark" type="submit" id="profile-save-button">Save profile</button>
+                </div>
+              </form>
+            </article>
+            <aside class="account-aside settings-aside">
+              <span class="security-icon">✳</span>
+              <h3>Your profile, your choice.</h3>
+              <p>Only add details you are comfortable sharing with Custardpay support. Your password and login credentials are never shown on this page.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page-section" id="page-security" aria-labelledby="security-title">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">ACCOUNT PROTECTION</p>
+              <h1 id="security-title">Security</h1>
+              <p class="page-subtitle">Review your sign-in details and strengthen your account.</p>
+            </div>
+          </div>
+          <div class="settings-layout">
+            <article class="panel settings-panel">
+              <div class="panel-heading">
+                <div><h2>Sign-in details</h2><p>Your password is never displayed or stored in readable form.</p></div>
+                <span class="status-pill status-verified">Protected</span>
+              </div>
+              <div class="security-detail">
+                <span class="security-detail-icon">✉</span>
+                <span><small>LOGIN EMAIL</small><strong id="security-email">—</strong></span>
+              </div>
+              <div class="security-detail">
+                <span class="security-detail-icon">◷</span>
+                <span><small>ACCOUNT CREATED</small><strong id="security-created">—</strong></span>
+              </div>
+              <form id="password-change-form" class="password-change-form">
+                <h3>Change password</h3>
+                <label for="current-password">Current password</label>
+                <input id="current-password" name="currentPassword" type="password" autocomplete="current-password" required>
+                <label for="new-password">New password</label>
+                <input id="new-password" name="newPassword" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
+                <p class="field-hint">Use at least 10 characters and avoid reusing a password from another site.</p>
+                <label for="confirm-new-password">Confirm new password</label>
+                <input id="confirm-new-password" name="confirmNewPassword" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
+                <div class="settings-actions">
+                  <button class="button button-dark" type="submit" id="password-change-button">Update password</button>
+                </div>
+              </form>
+            </article>
+            <aside class="account-aside settings-aside">
+              <span class="security-icon">◇</span>
+              <h3>Protect your account</h3>
+              <ul class="security-tips">
+                <li>Use a unique password with at least 10 characters.</li>
+                <li>Never share your password or one-time codes in a support message or chat.</li>
+                <li>Sign out on shared devices and keep your email account secure.</li>
+                <li>Custardpay staff will never ask you to reveal your password.</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page-section" id="page-help" aria-labelledby="help-title">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">WE’RE HERE TO HELP</p>
+              <h1 id="help-title">Help center</h1>
+              <p class="page-subtitle">Send a question to Custardpay support or chat with the web-connected assistant.</p>
+            </div>
+          </div>
+          <div class="help-layout">
+            <article class="panel settings-panel">
+              <div class="panel-heading">
+                <div><h2>Contact support</h2><p>Your inquiry is sent to and saved by the Custardpay server.</p></div>
+              </div>
+              <form id="support-form">
+                <label for="support-subject">Subject</label>
+                <input id="support-subject" name="subject" maxlength="120" placeholder="What can we help with?" required>
+                <label for="support-message">Message</label>
+                <textarea id="support-message" name="message" minlength="10" maxlength="2000" rows="5" placeholder="Describe your question. Please do not include passwords or payment credentials." required></textarea>
+                <div class="settings-actions">
+                  <button class="button button-dark" type="submit" id="support-submit-button">Send inquiry</button>
+                </div>
+              </form>
+              <div class="support-history">
+                <h3>Your inquiries</h3>
+                <div id="support-history-list" class="support-history-list"><p class="field-hint">Your submitted inquiries will appear here.</p></div>
+              </div>
+            </article>
+            <article class="panel chat-panel">
+              <div class="chat-heading">
+                <span class="chat-avatar">✦</span>
+                <span><strong>Custardpay assistant</strong><small><i></i><span id="chat-connection-status">Checking assistant setup…</span></small></span>
+              </div>
+              <div class="chat-disclosure">When configured, chat messages are sent to OpenAI and the assistant may search the web. Don’t share passwords, login codes, or payment credentials.</div>
+              <div class="chat-messages" id="chat-messages" aria-live="polite">
+                <div class="chat-bubble assistant-bubble">Hi! I can help with Custardpay and look up current information on the web. What would you like to know?</div>
+              </div>
+              <form id="chat-form" class="chat-form">
+                <textarea id="chat-input" name="message" rows="2" maxlength="2000" placeholder="Ask a question..." aria-label="Message the assistant" required></textarea>
+                <button class="button button-dark" type="submit" id="chat-send-button" aria-label="Send message">Send <span aria-hidden="true">→</span></button>
+              </form>
+            </article>
+          </div>
+        </section>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <footer class="site-footer"><span>© 2026 Custardpay</span><span>Publisher earnings, made clearer.</span><span class="footer-demo">Manual review · No automatic payments</span><span><a href="/privacy">Privacy</a> · <a href="/license">Licence</a></span></footer>
+      </main>
+    </div>
+
+    <dialog class="modal" id="placement-dialog">
+      <form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="Close">×</button></form>
+      <p class="eyebrow">NEW PLACEMENT</p>
+      <h2>Add an ad unit</h2>
+      <p class="modal-subtitle">Add the name and approved ad unit ID from your ad network.</p>
+      <form id="placement-form">
+        <label for="placement-name">Placement name</label>
+        <input id="placement-name" name="name" maxlength="80" placeholder="e.g. Article feed" required>
+        <label for="placement-format">Ad format</label>
+        <select id="placement-format" name="format">
+          <option>Banner</option>
+          <option>Native</option>
+          <option>Interstitial</option>
+          <option>Rewarded</option>
+        </select>
+        <label for="placement-ad-unit">Google AdMob ad unit ID <span class="optional">(optional)</span></label>
+        <input id="placement-ad-unit" name="adUnitId" placeholder="ca-app-pub-…/…">
+        <div class="modal-actions">
+          <button class="button button-outline" type="button" id="cancel-placement">Cancel</button>
+          <button class="button button-dark" type="submit">Add placement</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

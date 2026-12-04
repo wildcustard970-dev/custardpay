@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#07172f">
+    <title>Custardpay — Operations</title>
+    <link rel="stylesheet" href="./admin.css">
+    <script src="./admin.js" defer></script>
+  </head>
+  <body>
+    <div class="operator-scene" aria-hidden="true">
+      <div class="operator-cube operator-cube-one">
+        <span class="operator-face operator-face-front"></span>
+        <span class="operator-face operator-face-side"></span>
+        <span class="operator-face operator-face-top"></span>
+      </div>
+      <div class="operator-cube operator-cube-two">
+        <span class="operator-face operator-face-front"></span>
+        <span class="operator-face operator-face-side"></span>
+        <span class="operator-face operator-face-top"></span>
+      </div>
+      <div class="operator-cube operator-cube-three">
+        <span class="operator-face operator-face-front"></span>
+        <span class="operator-face operator-face-side"></span>
+        <span class="operator-face operator-face-top"></span>
+      </div>
+      <span class="operator-light-beam operator-beam-one"></span>
+      <span class="operator-light-beam operator-beam-two"></span>
+      <span class="operator-light operator-light-one"></span>
+      <span class="operator-light operator-light-two"></span>
+      <span class="operator-light operator-light-three"></span>
+    </div>
+    <header class="admin-header">
+      <a class="admin-brand" href="/admin" aria-label="Custardpay operations home">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 28V15m0 7-7-6m7 2 7-7m-7 3-5-5m5 17 5-4m-9 6h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+          <circle cx="10" cy="12" r="5" fill="currentColor"/>
+          <circle cx="17" cy="9" r="6" fill="currentColor"/>
+          <circle cx="23" cy="13" r="5" fill="currentColor"/>
+          <circle cx="11" cy="12" r="1.3" fill="#fff0c3"/>
+          <circle cx="18" cy="8" r="1.3" fill="#fff0c3"/>
+          <circle cx="23" cy="13" r="1.3" fill="#fff0c3"/>
+        </svg>
+        <span>Custardpay <small>OPERATIONS</small></span>
+      </a>
+      <div class="admin-session" id="admin-session-controls" hidden>
+        <span><i></i> Secure operator session</span>
+        <a class="button button-quiet" href="/admin/manage">Manage publisher site</a>
+        <button class="button button-quiet" id="admin-logout" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section class="login-layout" id="admin-login">
+        <div class="login-copy">
+          <p class="eyebrow">PRIVATE CONTROL ROOM</p>
+          <h1>Server operations</h1>
+          <p>Review publisher placements and payouts, and respond to support inquiries.</p>
+          <div class="login-security"><span>◇</span><p>Administrator access only. Credentials are checked by the server and the session is held in an HTTP-only cookie.</p></div>
+        </div>
+        <form class="login-card" id="admin-login-form">
+          <div class="login-card-heading">
+            <span class="lock-mark">⌑</span>
+            <div><h2>Administrator sign in</h2><p>Enter your server-configured credentials.</p></div>
+          </div>
+          <label for="admin-username">Username</label>
+          <input id="admin-username" name="username" autocomplete="username" required>
+          <label for="admin-password">Password</label>
+          <div class="admin-password-field">
+            <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+            <button class="password-visibility-toggle" id="admin-password-toggle" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+          <button class="button button-primary full-button" id="admin-login-button" type="submit">Sign in to operations</button>
+          <p class="form-message" id="admin-login-message" role="status" aria-live="polite"></p>
+          <small class="login-footnote">Configure <code>ADMIN_USERNAME</code> and <code>ADMIN_PASSWORD</code> on the server. Use HTTPS when accessing this console outside localhost.</small>
+        </form>
+      </section>
+
+      <section class="admin-console" id="admin-console" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">CUSTARDPAY ADMINISTRATION</p>
+            <h1>Operations overview</h1>
+            <p>Review activity submitted by publisher accounts.</p>
+          </div>
+          <button class="button button-quiet" id="admin-refresh" type="button">Refresh data</button>
+        </div>
+
+        <nav class="admin-tabs" aria-label="Operations sections">
+          <button class="admin-tab active" type="button" data-view="overview" aria-selected="true">Overview</button>
+          <button class="admin-tab" type="button" data-view="placements" aria-selected="false">Placements</button>
+          <button class="admin-tab" type="button" data-view="payouts" aria-selected="false">Payouts</button>
+          <button class="admin-tab" type="button" data-view="support" aria-selected="false">Support inbox</button>
+        </nav>
+
+        <section class="admin-view" data-panel="overview">
+          <div class="stats-grid">
+            <article class="stat-card"><span>AD PLACEMENTS</span><strong id="placement-total">—</strong><small id="placement-pending">Waiting for review</small></article>
+            <article class="stat-card"><span>PAYOUT REQUESTS</span><strong id="payout-total">—</strong><small id="payout-pending">Waiting for review</small></article>
+            <article class="stat-card"><span>SUPPORT INQUIRIES</span><strong id="support-total">—</strong><small id="support-open">Open inquiries</small></article>
+          </div>
+          <article class="overview-note">
+            <span class="note-icon">i</span>
+            <div><strong>Manual review only</strong><p>Approving a request records its status. This console does not transfer funds or make payment decisions automatically.</p></div>
+          </article>
+          <div class="section-heading"><div><h2>Needs attention</h2><p>Items that may need an operator review</p></div></div>
+          <div class="attention-grid">
+            <button type="button" class="attention-card" data-view="placements"><span>Placements</span><strong id="attention-placements">0</strong><small>Pending review →</small></button>
+            <button type="button" class="attention-card" data-view="payouts"><span>Payout requests</span><strong id="attention-payouts">0</strong><small>Pending review →</small></button>
+            <button type="button" class="attention-card" data-view="support"><span>Support inbox</span><strong id="attention-support">0</strong><small>Open inquiries →</small></button>
+          </div>
+        </section>
+
+        <section class="admin-view" data-panel="placements" hidden>
+          <div class="section-heading"><div><h2>Placement reviews</h2><p>Verify or reject publisher ad placements.</p></div></div>
+          <div class="record-list" id="placements-list"></div>
+        </section>
+
+        <section class="admin-view" data-panel="payouts" hidden>
+          <div class="section-heading"><div><h2>Payout requests</h2><p>Review request status. Payments are never sent from this demo.</p></div></div>
+          <div class="record-list" id="payouts-list"></div>
+        </section>
+
+        <section class="admin-view" data-panel="support" hidden>
+          <div class="section-heading"><div><h2>Support inbox</h2><p>Publisher inquiries submitted through the help center.</p></div></div>
+          <div class="record-list" id="support-list"></div>
+        </section>
+      </section>
+      <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>
