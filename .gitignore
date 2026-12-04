@@ -1,0 +1,10 @@
+.env
+publisher-pay.sqlite
+prisma/*.db
+backups/
+logs/
+pids/
+dist/
+node_modules/
+.expo/
+.idea/

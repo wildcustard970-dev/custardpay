@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Custardpay",
+    "slug": "publisher-pay",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#F5F7FB"
+    },
+    "android": {
+      "package": "com.example.publisherpay"
+    },
+    "ios": {
+      "bundleIdentifier": "com.example.publisherpay"
+    },
+    "plugins": [
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-4855915727510500~7100966984",
+          "delayAppMeasurementInit": false,
+          "optimizeInitialization": true,
+          "optimizeAdLoading": true
+        }
+      ]
+    ]
+  }
+}

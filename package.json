@@ -1,0 +1,42 @@
+{
+  "name": "publisher-pay-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "server": "node server.js",
+    "start:server": "node server.js",
+    "server:production": "pm2 startOrReload ecosystem.config.cjs --update-env",
+    "server:stop": "pm2 stop custardpay-server",
+    "server:logs": "pm2 logs custardpay-server --lines 100",
+    "prisma:generate": "prisma generate",
+    "prisma:push": "prisma db push",
+    "db:migrate:legacy": "node scripts/migrateSqliteToPrisma.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.16.2",
+    "@react-native-async-storage/async-storage": "2.1.2",
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
+    "cors": "^2.8.6",
+    "expo": "^58.1.1",
+    "expo-status-bar": "~2.2.3",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "node-cron": "^4.6.0",
+    "pm2": "^7.1.4",
+    "react": "19.0.0",
+    "react-native": "0.79.2",
+    "react-native-google-mobile-ads": "^15.8.3",
+    "sql.js": "^1.17.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "prisma": "^6.16.2"
+  }
+}
