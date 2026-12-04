@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wildcustard970-dev.github.io/custardpay/sitemap.xml
